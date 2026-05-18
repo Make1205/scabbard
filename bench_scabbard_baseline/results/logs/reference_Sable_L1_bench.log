@@ -1,0 +1,9 @@
+correctness_status,pass
+iterations,1000
+pk_bytes,608
+ct_bytes,672
+sk_bytes,1376
+ss_bytes,32
+KG_kCycles,88.046
+Enc_kCycles,84.049
+Dec_kCycles,78.525

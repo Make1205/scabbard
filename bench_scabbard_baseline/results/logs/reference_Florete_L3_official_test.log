@@ -1,0 +1,41 @@
+Official source directory copy: bench_scabbard_baseline/build/official_reference_Florete_L3
+Command: make clean; make test/test_kex; run ./test/test_kex; run optional PQCgenKAT_kem and test/kem when their sources exist
+/bin/rm -f *.o
+/bin/rm -rf test/test_kex
+/usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -fcommon -march=native -include /workspace/scabbard/bench_scabbard_baseline/build/official_reference_Florete_L3/bench_api_override.h -o test/test_kex pack_unpack.c poly.c rng.c fips202.c poly_mul.c cbd.c rlwr_indcpa.c kem.c verify.c  test/test_kex.c -lcrypto
+poly.c:16:25: warning: argument 1 of type ‘uint16_t[768]’ {aka ‘short unsigned int[768]’} with mismatched bound [-Warray-parameter=]
+   16 | void GenSecret(uint16_t r[rlwr_N],const unsigned char *seed){
+      |                ~~~~~~~~~^~~~~~~~~
+In file included from poly.c:10:
+poly.h:20:26: note: previously declared as ‘uint16_t *’ {aka ‘short unsigned int *’}
+   20 | void GenSecret(uint16_t *r,const unsigned char *seed);
+      |                ~~~~~~~~~~^
+rng.c: In function ‘seedexpander’:
+rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+rng.c: In function ‘AES256_ECB’:
+rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+rng.c: In function ‘randombytes_init’:
+rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~
+rlwr_INDCPA_PUBLICKEYBYTES=896
+rlwr_INDCPA_SECRETKEYBYTES=192
+rlwr_PUBLICKEYBYTES=896
+rlwr_SECRETKEYBYTES=1152
+rlwr_KEYBYTES=32
+rlwr_HASHBYTES=32
+rlwr_BYTES_CCA_DEC=1248
+
+Repeat is : 10000
+Average times key_pair: 	 114236 
+Average times enc: 	 139860 
+Average times dec: 	 165628 
+Average times kp mv: 	 0 
+Average times cl mv: 	 0 
+Average times sample_kp: 	 0 
+Optional PQCgenKAT_kem not run (source or binary unavailable).
+Optional test/kem not run (source or binary unavailable).

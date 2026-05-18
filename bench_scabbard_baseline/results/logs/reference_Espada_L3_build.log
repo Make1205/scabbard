@@ -1,0 +1,15 @@
+Source dir: C/Espada
+Flags: -Wall -Wextra -O3 -fomit-frame-pointer -fcommon -march=native -I/workspace/scabbard/C/Espada -include /workspace/scabbard/bench_scabbard_baseline/build/reference_Espada_L3/bench_api_override.h
+Build command: /usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -fcommon -march=native -I/workspace/scabbard/C/Espada -include /workspace/scabbard/bench_scabbard_baseline/build/reference_Espada_L3/bench_api_override.h -o bench_scabbard_baseline/build/reference_Espada_L3/bench_kem C/Espada/pack_unpack.c C/Espada/poly.c C/Espada/rng.c C/Espada/fips202.c C/Espada/verify.c C/Espada/cbd.c C/Espada/cpucycles.c C/Espada/mlwr_indcpa.c C/Espada/kem.c bench_scabbard_baseline/bench_kem.c -lcrypto
+C/Espada/rng.c: In function ‘seedexpander’:
+C/Espada/rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+C/Espada/rng.c: In function ‘AES256_ECB’:
+C/Espada/rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+C/Espada/rng.c: In function ‘randombytes_init’:
+C/Espada/rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~

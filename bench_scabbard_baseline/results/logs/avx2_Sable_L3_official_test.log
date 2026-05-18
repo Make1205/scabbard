@@ -1,0 +1,44 @@
+Official source directory copy: bench_scabbard_baseline/build/official_avx2_Sable_L3
+Command: make clean; make test/test_kex; run ./test/test_kex; run optional PQCgenKAT_kem and test/kem when their sources exist
+/bin/rm -f *.o
+/bin/rm -rf test/test_sample_matrix
+/bin/rm -rf test/test_kex
+/bin/rm -rf test/PQCgenKAT_kem
+/bin/rm -rf keccak4x/KeccakP-1600-times4-SIMD256.o
+/usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -include /workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Sable_L3/bench_api_override.h -o test/test_kex pack_unpack.c poly.c verify.c fips202.c fips202x4.c SABER_indcpa.c kem.c cbd.c crypto_stream_aes256ctr.c keccak4x/KeccakP-1600-times4-SIMD256.c rng.c test/test_kex.c -lcrypto
+crypto_stream_aes256ctr.c:22: warning: "_bswap64" redefined
+   22 | #define _bswap64(a) __builtin_bswap64(a)
+      | 
+In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/x86gprintrin.h:33,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:27,
+                 from crypto_stream_aes256ctr.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:273: note: this is the location of the previous definition
+  273 | #define _bswap64(a)             __bswapq(a)
+      | 
+rng.c: In function ‘seedexpander’:
+rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+rng.c: In function ‘AES256_ECB’:
+rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+rng.c: In function ‘randombytes_init’:
+rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~
+Repeat is : 10000
+Average times key_pair: 	 127781 
+Average times enc: 	 120975 
+Average times dec: 	 107088 
+Average time sample_matrix: 	 38998 
+Average times sample_secret: 	 4234 
+Average times (matrix_vector + vector_vector) mul: 	 25239 
+Average times single (matrix_vector + vector_vector) mul: 	 2103 
+Average times polynomial mul: 	 2523 
+Only indcpa key-pair: 	 99318 
+Time for (KEM_kp-indcpa_kp): 	 28324 
+Only indcpa enc: 	 74820 
+Number of times polynomial mul: 	 10000 
+Optional PQCgenKAT_kem not run (source or binary unavailable).
+Optional test/kem not run (source or binary unavailable).

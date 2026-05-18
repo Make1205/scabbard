@@ -1,0 +1,168 @@
+Official source directory copy: bench_scabbard_baseline/build/official_avx2_Espada_L3
+Command: make clean; make test/test_kex; run ./test/test_kex; run optional PQCgenKAT_kem and test/kem when their sources exist
+/bin/rm -f *.o
+/bin/rm -rf test/test_sample_matrix
+/bin/rm -rf test/test_kex
+/bin/rm -rf test/PQCgenKAT_kem
+/bin/rm -rf keccak4x/KeccakP-1600-times4-SIMD256.o
+/usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -include /workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h -o test/test_kex pack_unpack.c poly.c verify.c fips202.c fips202x4.c mlwr_indcpa.c kem.c cbd.c crypto_stream_aes256ctr.c keccak4x/KeccakP-1600-times4-SIMD256.c rng.c test/test_kex.c -lcrypto
+In file included from pack_unpack.h:6,
+                 from pack_unpack.c:1:
+mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+In file included from poly.h:13,
+                 from poly.c:10:
+mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+In file included from poly.h:13,
+                 from mlwr_indcpa.h:6,
+                 from mlwr_indcpa.c:5:
+mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+In file included from kem.c:2:
+mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+In file included from cbd.c:10:
+mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+crypto_stream_aes256ctr.c:22: warning: "_bswap64" redefined
+   22 | #define _bswap64(a) __builtin_bswap64(a)
+      | 
+In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/x86gprintrin.h:33,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:27,
+                 from crypto_stream_aes256ctr.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:273: note: this is the location of the previous definition
+  273 | #define _bswap64(a)             __bswapq(a)
+      | 
+rng.c: In function ‘seedexpander’:
+rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+rng.c: In function ‘AES256_ECB’:
+rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+rng.c: In function ‘randombytes_init’:
+rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~
+In file included from test/test_kex.c:1:
+test/../mlwr_params.h:47: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   47 | #define CRYPTO_SECRETKEYBYTES mlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1728
+      | 
+test/../mlwr_params.h:48: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   48 | #define CRYPTO_PUBLICKEYBYTES mlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 1280
+      | 
+test/../mlwr_params.h:50: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   50 | #define CRYPTO_CIPHERTEXTBYTES mlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/official_avx2_Espada_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1696
+      | 
+Repeat is : 10000
+Average times key_pair: 	 331730 
+Average times enc: 	 317567 
+Average times dec: 	 301106 
+Average time sample_matrix: 	 190323 
+Average times sample_secret: 	 9390 
+Average times (matrix_vector + vector_vector) mul: 	 58193 
+Average times single (matrix_vector + vector_vector) mul: 	 373 
+Average times polynomial mul: 	 475 
+Only indcpa key-pair: 	 296863 
+Time for (KEM_kp-indcpa_kp): 	 34678 
+Only indcpa enc: 	 265673 
+Number of times polynomial mul: 	 10000 
+Optional PQCgenKAT_kem not run (source or binary unavailable).
+Optional test/kem not run (source or binary unavailable).
