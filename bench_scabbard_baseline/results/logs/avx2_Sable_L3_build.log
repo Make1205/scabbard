@@ -1,0 +1,24 @@
+Source dir: AVX/Sable
+Flags: -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -I/workspace/scabbard/AVX/Sable -include /workspace/scabbard/bench_scabbard_baseline/build/avx2_Sable_L3/bench_api_override.h
+Build command: /usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -I/workspace/scabbard/AVX/Sable -include /workspace/scabbard/bench_scabbard_baseline/build/avx2_Sable_L3/bench_api_override.h -o bench_scabbard_baseline/build/avx2_Sable_L3/bench_kem AVX/Sable/pack_unpack.c AVX/Sable/poly.c AVX/Sable/verify.c AVX/Sable/fips202.c AVX/Sable/fips202x4.c AVX/Sable/SABER_indcpa.c AVX/Sable/kem.c AVX/Sable/cbd.c AVX/Sable/crypto_stream_aes256ctr.c AVX/Sable/keccak4x/KeccakP-1600-times4-SIMD256.c AVX/Sable/rng.c AVX/Sable/cpucycles.c bench_scabbard_baseline/bench_kem.c -lcrypto
+AVX/Sable/crypto_stream_aes256ctr.c:22: warning: "_bswap64" redefined
+   22 | #define _bswap64(a) __builtin_bswap64(a)
+      | 
+In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/x86gprintrin.h:33,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:27,
+                 from AVX/Sable/crypto_stream_aes256ctr.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:273: note: this is the location of the previous definition
+  273 | #define _bswap64(a)             __bswapq(a)
+      | 
+AVX/Sable/rng.c: In function ‘seedexpander’:
+AVX/Sable/rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+AVX/Sable/rng.c: In function ‘AES256_ECB’:
+AVX/Sable/rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+AVX/Sable/rng.c: In function ‘randombytes_init’:
+AVX/Sable/rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~

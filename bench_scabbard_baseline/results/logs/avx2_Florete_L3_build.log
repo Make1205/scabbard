@@ -1,0 +1,128 @@
+Source dir: AVX/Florete
+Flags: -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -I/workspace/scabbard/AVX/Florete -include /workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h
+Build command: /usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -msse2avx -mavx2 -fcommon -march=native -I/workspace/scabbard/AVX/Florete -include /workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h -o bench_scabbard_baseline/build/avx2_Florete_L3/bench_kem AVX/Florete/pack_unpack.c AVX/Florete/poly.c AVX/Florete/verify.c AVX/Florete/fips202.c AVX/Florete/fips202x4.c AVX/Florete/rlwr_indcpa.c AVX/Florete/kem.c AVX/Florete/cbd.c AVX/Florete/crypto_stream_aes256ctr.c AVX/Florete/keccak4x/KeccakP-1600-times4-SIMD256.c AVX/Florete/rng.c AVX/Florete/cpucycles.c bench_scabbard_baseline/bench_kem.c -lcrypto
+In file included from AVX/Florete/pack_unpack.h:6,
+                 from AVX/Florete/pack_unpack.c:1:
+AVX/Florete/rlwr_params.h:49: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   49 | #define CRYPTO_SECRETKEYBYTES rlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1152
+      | 
+AVX/Florete/rlwr_params.h:50: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   50 | #define CRYPTO_PUBLICKEYBYTES rlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 896
+      | 
+AVX/Florete/rlwr_params.h:52: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   52 | #define CRYPTO_CIPHERTEXTBYTES rlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1248
+      | 
+In file included from AVX/Florete/poly.h:13,
+                 from AVX/Florete/poly.c:10:
+AVX/Florete/rlwr_params.h:49: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   49 | #define CRYPTO_SECRETKEYBYTES rlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1152
+      | 
+AVX/Florete/rlwr_params.h:50: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   50 | #define CRYPTO_PUBLICKEYBYTES rlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 896
+      | 
+AVX/Florete/rlwr_params.h:52: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   52 | #define CRYPTO_CIPHERTEXTBYTES rlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1248
+      | 
+In file included from AVX/Florete/poly.h:13,
+                 from AVX/Florete/rlwr_indcpa.h:6,
+                 from AVX/Florete/rlwr_indcpa.c:5:
+AVX/Florete/rlwr_params.h:49: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   49 | #define CRYPTO_SECRETKEYBYTES rlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1152
+      | 
+AVX/Florete/rlwr_params.h:50: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   50 | #define CRYPTO_PUBLICKEYBYTES rlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 896
+      | 
+AVX/Florete/rlwr_params.h:52: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   52 | #define CRYPTO_CIPHERTEXTBYTES rlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1248
+      | 
+In file included from AVX/Florete/kem.c:1:
+AVX/Florete/rlwr_params.h:49: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   49 | #define CRYPTO_SECRETKEYBYTES rlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1152
+      | 
+AVX/Florete/rlwr_params.h:50: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   50 | #define CRYPTO_PUBLICKEYBYTES rlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 896
+      | 
+AVX/Florete/rlwr_params.h:52: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   52 | #define CRYPTO_CIPHERTEXTBYTES rlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1248
+      | 
+In file included from AVX/Florete/cbd.c:10:
+AVX/Florete/rlwr_params.h:49: warning: "CRYPTO_SECRETKEYBYTES" redefined
+   49 | #define CRYPTO_SECRETKEYBYTES rlwr_SECRETKEYBYTES
+      | 
+In file included from <command-line>:
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:9: note: this is the location of the previous definition
+    9 | #define CRYPTO_SECRETKEYBYTES 1152
+      | 
+AVX/Florete/rlwr_params.h:50: warning: "CRYPTO_PUBLICKEYBYTES" redefined
+   50 | #define CRYPTO_PUBLICKEYBYTES rlwr_PUBLICKEYBYTES
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:10: note: this is the location of the previous definition
+   10 | #define CRYPTO_PUBLICKEYBYTES 896
+      | 
+AVX/Florete/rlwr_params.h:52: warning: "CRYPTO_CIPHERTEXTBYTES" redefined
+   52 | #define CRYPTO_CIPHERTEXTBYTES rlwr_BYTES_CCA_DEC
+      | 
+/workspace/scabbard/bench_scabbard_baseline/build/avx2_Florete_L3/bench_api_override.h:12: note: this is the location of the previous definition
+   12 | #define CRYPTO_CIPHERTEXTBYTES 1248
+      | 
+AVX/Florete/crypto_stream_aes256ctr.c:22: warning: "_bswap64" redefined
+   22 | #define _bswap64(a) __builtin_bswap64(a)
+      | 
+In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/x86gprintrin.h:33,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:27,
+                 from AVX/Florete/crypto_stream_aes256ctr.c:11:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:273: note: this is the location of the previous definition
+  273 | #define _bswap64(a)             __bswapq(a)
+      | 
+AVX/Florete/rng.c: In function ‘seedexpander’:
+AVX/Florete/rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+AVX/Florete/rng.c: In function ‘AES256_ECB’:
+AVX/Florete/rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+AVX/Florete/rng.c: In function ‘randombytes_init’:
+AVX/Florete/rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~

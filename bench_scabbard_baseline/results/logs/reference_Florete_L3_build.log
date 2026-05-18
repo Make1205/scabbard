@@ -1,0 +1,22 @@
+Source dir: C/Florete
+Flags: -Wall -Wextra -O3 -fomit-frame-pointer -fcommon -march=native -I/workspace/scabbard/C/Florete -include /workspace/scabbard/bench_scabbard_baseline/build/reference_Florete_L3/bench_api_override.h
+Build command: /usr/bin/gcc -Wall -Wextra -O3 -fomit-frame-pointer -fcommon -march=native -I/workspace/scabbard/C/Florete -include /workspace/scabbard/bench_scabbard_baseline/build/reference_Florete_L3/bench_api_override.h -o bench_scabbard_baseline/build/reference_Florete_L3/bench_kem C/Florete/pack_unpack.c C/Florete/poly.c C/Florete/rng.c C/Florete/fips202.c C/Florete/poly_mul.c C/Florete/cbd.c C/Florete/rlwr_indcpa.c C/Florete/kem.c C/Florete/verify.c C/Florete/cpucycles.c bench_scabbard_baseline/bench_kem.c -lcrypto
+C/Florete/poly.c:16:25: warning: argument 1 of type ‘uint16_t[768]’ {aka ‘short unsigned int[768]’} with mismatched bound [-Warray-parameter=]
+   16 | void GenSecret(uint16_t r[rlwr_N],const unsigned char *seed){
+      |                ~~~~~~~~~^~~~~~~~~
+In file included from C/Florete/poly.c:10:
+C/Florete/poly.h:20:26: note: previously declared as ‘uint16_t *’ {aka ‘short unsigned int *’}
+   20 | void GenSecret(uint16_t *r,const unsigned char *seed);
+      |                ~~~~~~~~~~^
+C/Florete/rng.c: In function ‘seedexpander’:
+C/Florete/rng.c:74:19: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]
+   74 |         if ( xlen <= (16-ctx->buffer_pos) ) { // buffer has what we need
+      |                   ^~
+C/Florete/rng.c: In function ‘AES256_ECB’:
+C/Florete/rng.c:122:9: warning: variable ‘ciphertext_len’ set but not used [-Wunused-but-set-variable]
+  122 |     int ciphertext_len;
+      |         ^~~~~~~~~~~~~~
+C/Florete/rng.c: In function ‘randombytes_init’:
+C/Florete/rng.c:141:22: warning: unused parameter ‘security_strength’ [-Wunused-parameter]
+  141 |                  int security_strength)
+      |                  ~~~~^~~~~~~~~~~~~~~~~
