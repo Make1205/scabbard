@@ -8,7 +8,7 @@ case "$impl" in all) impl_list="ref avx2";; *) impl_list=${impl//,/ };; esac
 {
  echo "timestamp_utc=$stamp"; echo "git_commit=$(git -C "$ROOT" rev-parse HEAD)"; echo "host=$(uname -a)"; echo "compiler=$(cc --version | head -1)"; echo "levels=$level_list"; echo "implementations=$impl_list"; echo "warmup=$warmup";echo "repetitions=$reps";echo "cpu=$cpu"; echo "rng=repository AES-CTR DRBG, deterministically reinitialized outside timed regions";
 } > "$out/metadata.txt"
-: > "$out/correctness.txt"; : > "$out/raw.csv"; first=1
+: > "$out/correctness.txt"; : > "$out/native_raw.csv"; first=1
 sources_ref='pack_unpack.c poly.c rng.c fips202.c verify.c cbd.c SABER_indcpa.c kem.c'
 sources_avx='pack_unpack.c poly.c verify.c fips202.c fips202x4.c SABER_indcpa.c kem.c cbd.c crypto_stream_aes256ctr.c keccak4x/KeccakP-1600-times4-SIMD256.c rng.c cpucycles.c'
 for implementation in $impl_list; do
@@ -20,9 +20,11 @@ for implementation in $impl_list; do
   bin="$out/bin/bench-$implementation-$level"
   (cd "$dir"; cc -O3 -fcommon $flags -DSABER_TYPE="$level" -DBENCH_IMPL='"'$implementation'"' -I. $sources "$ROOT/benchmarks/sable_breakdown/bench.c" -lcrypto -o "$bin")
   tmp="$out/$implementation-$level.csv"; taskset -c "$cpu" "$bin" "$warmup" "$reps" > "$tmp"
-  if ((first));then cat "$tmp" >> "$out/raw.csv";first=0;else tail -n +2 "$tmp" >> "$out/raw.csv";fi
+  if ((first));then cat "$tmp" >> "$out/native_raw.csv";first=0;else tail -n +2 "$tmp" >> "$out/native_raw.csv";fi
  done
 done
-python3 "$ROOT/benchmarks/sable_breakdown/stats.py" "$out/raw.csv" "$out"
+python3 "$ROOT/benchmark_breakdown/normalize_raw.py" --input "$out/native_raw.csv" --output "$out/raw.csv"
+python3 "$ROOT/benchmark_breakdown/breakdown_stats.py" \
+  --input "$out/raw.csv" --summary-csv "$out/summary.csv" --summary-md "$out/summary.md"
 rm -rf "$out/bin" "$out"/ref-*.csv "$out"/avx2-*.csv
 echo "results: $out"
