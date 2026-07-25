@@ -18,7 +18,9 @@
 
 // Change the algorithm name 
 //#define SABER_TYPE LightSaber
+#ifndef SABER_TYPE
 #define SABER_TYPE Saber
+#endif
 //#define SABER_TYPE FireSaber
 
 //  Set these three values apropriately for your algorithm
